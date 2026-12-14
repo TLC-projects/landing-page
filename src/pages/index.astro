@@ -7,8 +7,9 @@ import HeroCarousel from '@components/sections/HeroCarousel';
 import Communication from '@components/sections/Communication';
 import CalendarSection from '@/components/sections/CalendarSection.astro';
 import FormularioContacto from '@/components/sections/FormularioContacto.astro';
+import { isProgramPathHidden } from '@/lib/core/programs';
 
-const slides = [
+const allSlides = [
   {
     id: 1,
     title: 'Programa Inglés en el Mundo',
@@ -43,7 +44,7 @@ const slides = [
   }
 ];
 
-const programas = [
+const allProgramas = [
   {
     id: 1,
     title: 'Programa Inglés en el Mundo',
@@ -73,6 +74,9 @@ const programas = [
     link: '/programas/fundamentos'
   }
 ];
+
+const slides = allSlides.filter((slide) => !isProgramPathHidden(slide.url));
+const programas = allProgramas.filter((programa) => !isProgramPathHidden(programa.link));
 
 const services = [
   {

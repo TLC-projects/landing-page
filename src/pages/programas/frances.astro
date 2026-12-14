@@ -1,8 +1,15 @@
 ---
+export const prerender = false;
+import { isProgramHidden } from '@/lib/core/programs';
 import HeroProgram from '@/components/sections/HeroProgram.astro';
 import ProgramFeatures from '@/components/sections/ProgramFeatures.astro';
 import Layout from '@/layouts/Layout.astro';
 import { Check } from 'lucide-react';
+
+// Programa oculto: no se puede acceder a la página
+if (isProgramHidden('FRANCES')) {
+  return Astro.redirect('/404');
+}
 
 const benefits = [
   'Reconocer y utilizar vocabulario básico del francés académico.',

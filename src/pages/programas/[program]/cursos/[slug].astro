@@ -4,6 +4,7 @@ import Breadcrumb from '@/components/sections/Breadcrumb.astro';
 import { Audio, Link } from '@/components/ui';
 import Layout from '@/layouts/Layout.astro';
 import { getCourseBySlug, getProgramLabel, getProgramSlug, type ProgramId } from '@/lib/core/services';
+import { isProgramHidden } from '@/lib/core/programs';
 import { Check, Download, GraduationCap } from 'lucide-react';
 
 const { slug, program } = Astro.params;
@@ -14,6 +15,11 @@ console.log(`[SSR] Curso obtenido: ${course?.title ?? 'no encontrado'}`);
 
 // Validar que el curso exista
 if (!course) {
+  return Astro.redirect('/404');
+}
+
+// Bloquear cursos de programas ocultos
+if (isProgramHidden(course.program as ProgramId)) {
   return Astro.redirect('/404');
 }
 
