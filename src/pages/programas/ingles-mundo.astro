@@ -2,7 +2,7 @@
 import HeroProgram from '@/components/sections/HeroProgram.astro';
 import ProgramFeatures from '@/components/sections/ProgramFeatures.astro';
 import Layout from '@layouts/Layout.astro';
-import { Check } from 'lucide-react';
+import { Award, Check, Clock, GraduationCap, Lightbulb, Target } from 'lucide-react';
 
 const benefits = [
   'Comprender expresiones y estructuras básicas del inglés académico.',
@@ -16,11 +16,10 @@ const benefits = [
 <Layout
   title="Programa Inglés en el Mundo"
   description="Alcanza nivel C1 en inglés con nuestro programa intensivo. Modalidad presencial, semipresencial y virtual. Metodología comunicativa con profesores certificados."
-  keywords="inglés en el mundo, curso intensivo inglés, inglés C1, aprender inglés Colombia, clases de inglés, programa bilingüe, TLC inglés"
->
+  keywords="inglés en el mundo, curso intensivo inglés, inglés C1, aprender inglés Colombia, clases de inglés, programa bilingüe, TLC inglés">
   <HeroProgram
     programa="Programa"
-    titulo="Inglés en el Mundo"
+    titulo="Inglés 360 (Conocimientos Académicos en Inglés Niveles A1, A2, B1,B2 Y C1)"
     src="assets/audios/frances.mp3"
     descripcion="Programa de formación docente que fortalece las competencias básicas en inglés de los docentes, promoviendo el uso del idioma como herramienta para la interacción académica y pedagógica."
     imagen="/assets/images/Banner_1.webp"
@@ -31,16 +30,40 @@ const benefits = [
     features={[
       {
         title: 'Descripción:',
+        icon: Lightbulb,
         description:
-          'Este curso de formación docente está orientado al desarrollo de competencias académicas básicas en lengua inglesa, dirigidas a docentes que se encuentran en proceso inicial de aprendizaje del idioma. A lo largo de las 20 horas, los participantes fortalecen habilidades de comprensión y producción oral y escrita mediante el estudio de estructuras lingüísticas fundamentales, vocabulario académico básico y situaciones comunicativas propias del contexto educativo. El curso se centra en el uso del inglés como herramienta para la interacción académica y pedagógica, estableciendo bases sólidas para la comprensión del idioma y su posterior profundización en niveles superiores.'
+          'Este programa de formación docente está orientado al desarrollo de competencias académicas básicas en lengua inglesa, dirigidas a docentes que se encuentran en proceso inicial de aprendizaje del idioma. A lo largo de las 960 horas, los participantes fortalecen habilidades de comprensión y producción oral y escrita mediante el estudio de estructuras lingüísticas fundamentales, vocabulario académico básico y situaciones comunicativas propias del contexto educativo. El programa se centra en el uso del inglés como herramienta para la interacción académica y pedagógica, estableciendo bases sólidas para la comprensión del idioma y su posterior profundización en niveles superiores.'
       },
       {
         title: 'Objetivo:',
+        icon: Target,
         description:
           'Desarrollar competencias académicas básicas en lengua inglesa que permitan a los docentes comprender y producir mensajes simples en contextos educativos.'
+      },
+      {
+        title: 'Duración del programa:',
+        icon: Clock,
+        description: '960 horas.'
+      },
+      {
+        title: 'Perfil del egresado:',
+        icon: GraduationCap,
+        description:
+          'Al finalizar el programa Inglés 360, los estudiantes habrán desarrollado las competencias lingüísticas correspondientes al nivel C1 del Marco Común Europeo de Referencia para las Lenguas (MCER).<br /><br />Este nivel, denominado usuario competente, se caracteriza por la capacidad de comprender una amplia variedad de textos extensos y complejos, identificando tanto la información explícita como los significados implícitos. Asimismo, permite expresarse con fluidez y espontaneidad, utilizando el idioma de manera flexible y eficaz en contextos sociales, académicos y profesionales. Los estudiantes también estarán en capacidad de producir textos claros, bien estructurados y detallados sobre temas complejos, haciendo un uso adecuado de los recursos de organización, articulación y cohesión textual.'
+      },
+      {
+        title: 'Certificación que se otorga:',
+        icon: Award,
+        description:
+          'Al culminar y aprobar satisfactoriamente el proceso de formación, recibirá un Certificado de Conocimientos Académicos en inglés que acredita el nivel alcanzado bajo los estándares internacionales del Marco Común Europeo (MCER), ideal para fortalecer su perfil académico y laboral.'
       }
     ]}
   />
+
+  <p class="u-wrapper px-6 mx-auto -mt-12 mb-12 text-sm italic text-center text-secondary-600">
+    Nota: Programa de formación académica perteneciente a la Educación para el Trabajo y el Desarrollo Humano (no
+    conduce a título profesional ni de técnico laboral).
+  </p>
 
   <section class="bg-accent-600 dark:bg-accent-700 text-white" id="beneficios">
     <div class="u-wrapper md:pb-6 py-6 mx-auto">
@@ -54,16 +77,14 @@ const benefits = [
           <h2 class="text-3xl font-bold">Desempeños</h2>
           <p>Al finalizar el curso, el docente puede:</p>
           <ul class="space-y-5">
-            {
-              benefits.map((benefit) => (
-                <li class="flex items-start gap-4">
-                  <span class="mt-1 flex h-6 w-6 items-center justify-center rounded-full bg-white text-primary-600 shrink-0">
-                    <Check size={14} />
-                  </span>
-                  <p>{benefit}</p>
-                </li>
-              ))
-            }
+            {benefits.map((benefit) => (
+              <li class="flex items-start gap-4">
+                <span class="mt-1 flex h-6 w-6 items-center justify-center rounded-full bg-white text-primary-600 shrink-0">
+                  <Check size={14} />
+                </span>
+                <p>{benefit}</p>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

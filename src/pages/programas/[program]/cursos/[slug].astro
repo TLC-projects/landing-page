@@ -3,17 +3,21 @@ import Breadcrumb from '@/components/sections/Breadcrumb.astro';
 import { Audio, Link } from '@/components/ui';
 import Layout from '@/layouts/Layout.astro';
 import { getCourses, getProgramLabel, getProgramSlug, type ProgramId } from '@/lib/core/services';
+import { isProgramHidden } from '@/lib/core/programs';
 import { Check, GraduationCap } from 'lucide-react';
 
 export async function getStaticPaths() {
   const courses = await getCourses();
-  return courses.map((course) => ({
-    params: {
-      program: getProgramSlug(course.program as ProgramId),
-      slug: course.id,
-    },
-    props: { course },
-  }));
+  return courses
+    // No generar páginas de cursos de programas ocultos
+    .filter((course) => !isProgramHidden(course.program as ProgramId))
+    .map((course) => ({
+      params: {
+        program: getProgramSlug(course.program as ProgramId),
+        slug: course.id,
+      },
+      props: { course },
+    }));
 }
 
 const { program } = Astro.params;

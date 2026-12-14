@@ -29,6 +29,26 @@ export const sectionNameToProgramId: Record<string, ProgramId> = {
   'inglés en el mundo': 'INGLES_MUNDO'
 };
 
+/**
+ * Programas ocultos: no aparecen en el menú ni en el inicio,
+ * y sus páginas redirigen a /404.
+ * Para volver a mostrar un programa, quítalo de esta lista.
+ */
+export const HIDDEN_PROGRAMS: ProgramId[] = ['FRANCES'];
+
+/** Indica si un programa está oculto */
+export function isProgramHidden(program: ProgramId): boolean {
+  return HIDDEN_PROGRAMS.includes(program);
+}
+
+/** Indica si una ruta pertenece a un programa oculto (ej. /programas/frances) */
+export function isProgramPathHidden(path: string): boolean {
+  return HIDDEN_PROGRAMS.some((program) => {
+    const base = `/programas/${programsMap[program]}`;
+    return path === base || path.startsWith(`${base}/`);
+  });
+}
+
 /** Retorna el slug de URL para un programa dado */
 export function getProgramSlug(program: ProgramId): string {
   return programsMap[program];

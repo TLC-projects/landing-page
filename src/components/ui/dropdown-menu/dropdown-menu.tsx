@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Button } from '@components/ui';
+import { isProgramHidden } from '@/lib/core/programs';
 
 export const DropdownMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -90,13 +91,15 @@ export const DropdownMenu = () => {
               onClick={() => setIsOpen(false)}>
               Inglés en el Mundo
             </a>
-            <a
-              href="/programas/frances"
-              className="block px-4 py-2 text-sm hover:bg-accent-100/20 hover:text-accent-600 transition-colors focus:outline-none focus:bg-accent-100/20 focus:text-primary-600"
-              role="menuitem"
-              onClick={() => setIsOpen(false)}>
-              Francés
-            </a>
+            {!isProgramHidden('FRANCES') && (
+              <a
+                href="/programas/frances"
+                className="block px-4 py-2 text-sm hover:bg-accent-100/20 hover:text-accent-600 transition-colors focus:outline-none focus:bg-accent-100/20 focus:text-primary-600"
+                role="menuitem"
+                onClick={() => setIsOpen(false)}>
+                Francés
+              </a>
+            )}
 
             <div className="border-t border-gray-200 my-2" role="presentation"></div>
 

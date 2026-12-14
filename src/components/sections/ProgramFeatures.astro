@@ -1,10 +1,12 @@
 ---
-import { Check, GraduationCap, Lightbulb } from 'lucide-react';
+import { Check, GraduationCap, Lightbulb, type LucideIcon } from 'lucide-react';
 import { MessageCard } from '@/components/ui';
 
 interface Feature {
   title: string;
   description: string;
+  /** Icono de la tarjeta. Si no se envía: Lightbulb en la primera, GraduationCap en las demás. */
+  icon?: LucideIcon;
 }
 
 interface Props {
@@ -52,6 +54,7 @@ const {
         {
           features.map((feature, index) => {
             const isLeft = index % 2 === 0;
+            const Icon = feature.icon ?? (index > 0 ? GraduationCap : Lightbulb);
 
             return (
               <div
@@ -61,11 +64,7 @@ const {
               >
                 <div class={`${isLeft ? '' : 'md:col-start-2'}`}>
                   <MessageCard side={isLeft ? 'right' : 'left'}>
-                    {index > 0 ? (
-                      <GraduationCap size={40} className="text-accent-600" />
-                    ) : (
-                      <Lightbulb size={40} className="text-accent-600" />
-                    )}
+                    <Icon size={40} className="text-accent-600" />
 
                     <h3 class="font-semibold text-lg mb-2">
                       {feature.title}
