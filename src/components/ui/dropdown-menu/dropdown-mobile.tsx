@@ -36,7 +36,7 @@ export const DropdownMobile: React.FC<DropdownMobileProps> = ({ onNavigate }) =>
           role="menuitem"
           tabIndex={open ? 0 : -1}
           onClick={onNavigate}>
-          Inglés 360 (Conocimientos Académicos en Inglés Niveles A1, A2, B1,B2 Y C1)
+          Inglés 360
         </a>
 
         {!isProgramHidden('FRANCES') && (
