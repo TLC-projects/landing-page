@@ -81,7 +81,7 @@ export const MobileMenu = () => {
             Contáctanos
           </Link>
 
-          <Link href="/campus-virtual" onClick={() => setOpen(false)} className="text-left">
+          <Link href="https://demos.booksandbooksdigital.com.co/moodleOvas/login/index.php" onClick={() => setOpen(false)} className="text-left">
             Campus virtual
           </Link>
         </nav>
