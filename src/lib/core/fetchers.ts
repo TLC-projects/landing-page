@@ -1,10 +1,38 @@
-import type { ApiCalendar, ApiContent, ApiPaginatedResponse, ApiSection, Course, EmailPayload, EmailResult } from './types';
+import type {
+  ApiCalendar,
+  ApiContent,
+  ApiPaginatedResponse,
+  ApiSection,
+  Course,
+  EmailPayload,
+  EmailResult
+} from './types';
 import type { ProgramId } from './programs';
 import { sectionNameToProgramId } from './programs';
 import { mapContentToCourse } from './mappers';
 
 // Variables de entorno
-const API_BASE_URL = import.meta.env.PUBLIC_API_URL ?? 'https://demos.booksandbooksdigital.com.co';
+const API_BASE_URL =
+  import.meta.env.PUBLIC_API_URL ?? 'https://demos.booksandbooksdigital.com.co/content-manager/back/api';
+
+/**
+ * Obtiene la URL actual del brochure de un contenido (curso).
+ * Pensado para usarse en el navegador: así el enlace siempre apunta
+ * al archivo vigente aunque el brochure se haya reemplazado después del build.
+ * Retorna null si no hay brochure o hay un error.
+ */
+export async function fetchBrochureUrl(id: string): Promise<string | null> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/content/${id}`);
+    if (!res.ok) return null;
+
+    const json: { data: ApiContent } = await res.json();
+    return json.data?.brochure_url || null;
+  } catch (error) {
+    console.error(`Error fetching brochure for content ${id}:`, error);
+    return null;
+  }
+}
 
 /**
  * Obtiene todas las secciones del proyecto y las mapea a su ProgramId correspondiente.
@@ -34,9 +62,7 @@ export async function fetchSections(): Promise<Array<{ id: number; program: Prog
  */
 export async function fetchContentBySection(sectionId: number, program: ProgramId): Promise<Course[]> {
   try {
-    const res = await fetch(
-      `${API_BASE_URL}/content/section/${sectionId}?&blocked=false`
-    );
+    const res = await fetch(`${API_BASE_URL}/content/section/${sectionId}?&blocked=false`);
     if (!res.ok) return [];
 
     const json: ApiPaginatedResponse<ApiContent> = await res.json();
@@ -73,19 +99,20 @@ export async function fetchContentById(id: string): Promise<{ content: ApiConten
 /**
  * Obtiene todos los eventos del calendario.
  * Solo trae eventos no bloqueados.
- * Retorna una promesa que se resuelve con un array de objetos ApiCalendar o un array vacío si hay un error en el fetch.
- * @returns {Promise<ApiCalendar[]>}
+ * Retorna una promesa que se resuelve con un array de objetos ApiCalendar o null si hay un error en el fetch
+ * (para poder distinguir "sin eventos" de "no se pudo consultar").
+ * @returns {Promise<ApiCalendar[] | null>}
  */
-export async function fetchCalendarEvents(): Promise<ApiCalendar[]> {
+export async function fetchCalendarEvents(): Promise<ApiCalendar[] | null> {
   try {
     const res = await fetch(`${API_BASE_URL}/calendar?blocked=false`);
-    if (!res.ok) return [];
+    if (!res.ok) return null;
 
     const json: ApiPaginatedResponse<ApiCalendar> = await res.json();
-    return json.data;
+    return json.data ?? [];
   } catch (error) {
     console.error('Error fetching calendar events:', error);
-    return [];
+    return null;
   }
 }
 

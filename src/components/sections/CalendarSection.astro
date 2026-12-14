@@ -2,7 +2,9 @@
 import { getCalendarEvents } from '@/lib/core/services';
 import { formatEventDate } from '@/lib/format-event-date';
 
-const eventos = await getCalendarEvents();
+// Eventos al momento del build: se muestran de inmediato y sirven de respaldo
+// si la API no responde. En el navegador se reemplazan por los datos actuales.
+const eventos = (await getCalendarEvents()) ?? [];
 ---
 
 <section id="calendario" class="py-16 bg-primary-100/15">
@@ -14,7 +16,7 @@ const eventos = await getCalendarEvents();
       Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam euismod tincidunt ut laoreet.
     </p>
 
-    <div class="calendar grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 bg-background rounded-xl">
+    <div class="calendar grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 bg-background rounded-xl" data-calendar>
       {
         eventos.map((evento) => {
           const { dia, mes } = formatEventDate(evento.date);
@@ -30,14 +32,53 @@ const eventos = await getCalendarEvents();
         })
       }
     </div>
+
+    <!-- Plantilla usada por el script para pintar los eventos obtenidos de la API -->
+    <template data-calendar-template>
+      <div class="p-6 text-center calendar__event">
+        <div class="text-5xl md:text-6xl font-bold text-secondary-900 dark:text-white mb-2" data-dia></div>
+        <div class="text-secondary-500 dark:text-secondary-400 text-sm uppercase tracking-wide mb-6" data-mes></div>
+        <div class="text-secondary-700 dark:text-secondary-400 font-medium text-sm leading-snug" data-titulo></div>
+      </div>
+    </template>
   </div>
 </section>
 
+<script>
+  import { getCalendarEvents } from '@/lib/core/services';
+  import { formatEventDate } from '@/lib/format-event-date';
+
+  async function refreshCalendar() {
+    const container = document.querySelector<HTMLElement>('[data-calendar]');
+    const template = document.querySelector<HTMLTemplateElement>('[data-calendar-template]');
+    if (!container || !template) return;
+
+    const events = await getCalendarEvents();
+    // Si la API falla se conservan los eventos generados en el build
+    if (!events) return;
+
+    const fragment = document.createDocumentFragment();
+    for (const event of events) {
+      const { dia, mes } = formatEventDate(event.date);
+      const node = template.content.cloneNode(true) as DocumentFragment;
+      node.querySelector('[data-dia]')!.textContent = dia;
+      node.querySelector('[data-mes]')!.textContent = mes;
+      node.querySelector('[data-titulo]')!.textContent = event.title;
+      fragment.appendChild(node);
+    }
+    container.replaceChildren(fragment);
+  }
+
+  // astro:page-load se dispara en la carga inicial y tras cada navegación del ClientRouter
+  document.addEventListener('astro:page-load', refreshCalendar);
+</script>
+
 <style>
-  .calendar__event {
+  /* :global porque los eventos insertados desde el script no llevan el atributo de scope de Astro */
+  .calendar :global(.calendar__event) {
     position: relative;
   }
-  .calendar__event:not(:nth-child(1))::after {
+  .calendar :global(.calendar__event:not(:nth-child(1))::after) {
     --size: 100%;
     --padding: 20%;
     --position: 50%;
@@ -53,7 +94,7 @@ const eventos = await getCalendarEvents();
   }
 
   @media (width >= 48rem) {
-    .calendar__event:not(:nth-child(1))::after {
+    .calendar :global(.calendar__event:not(:nth-child(1))::after) {
       width: var(--size);
       height: calc(var(--size) - var(--padding));
       border-top: none;

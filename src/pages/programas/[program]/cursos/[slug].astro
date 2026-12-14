@@ -68,7 +68,12 @@ const programLabel = getProgramLabel(course.program as ProgramId);
           <Link href="/#contacto"> Contáctanos </Link>
           {
             course.brochure_url && (
-              <Link href={course.brochure_url} download target="_blank" rel="noopener noreferrer">
+              <Link
+                href={course.brochure_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-brochure-course-id={course.id}
+              >
                 Ver brochure
               </Link>
             )
@@ -108,3 +113,37 @@ const programLabel = getProgramLabel(course.program as ProgramId);
     )
   }
 </Layout>
+
+<script>
+  import { getBrochureUrl } from '@/lib/core/services';
+
+  // El href generado en el build es solo un respaldo: al hacer clic se consulta
+  // la API para abrir el brochure vigente (el archivo pudo reemplazarse en el CMS).
+  function setupBrochureLinks() {
+    document.querySelectorAll<HTMLAnchorElement>('a[data-brochure-course-id]').forEach((link) => {
+      if (link.dataset.brochureReady) return;
+      link.dataset.brochureReady = 'true';
+      link.addEventListener('click', async (event) => {
+        // Respetar ctrl/cmd/shift + clic y clic central
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+
+        // Abrir la pestaña de forma síncrona para que el navegador no la bloquee como popup
+        const tab = window.open('', '_blank');
+        if (tab) tab.opener = null;
+
+        const courseId = link.dataset.brochureCourseId!;
+        const url = (await getBrochureUrl(courseId)) ?? link.href;
+
+        if (tab) {
+          tab.location.href = url;
+        } else {
+          window.location.href = url;
+        }
+      });
+    });
+  }
+
+  // astro:page-load se dispara en la carga inicial y tras cada navegación del ClientRouter
+  document.addEventListener('astro:page-load', setupBrochureLinks);
+</script>

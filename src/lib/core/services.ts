@@ -1,8 +1,15 @@
 export type { Course, EmailPayload, EmailResult } from './types';
 export type { ProgramId } from './programs';
 export { getProgramSlug, getProgramLabel, programsMap, PROGRAM_LABELS } from './programs';
-import { fetchSections, fetchContentBySection, fetchContentById, fetchCalendarEvents, fetchSendEmail } from './fetchers';
-import { mapContentToCourse } from './mappers';
+import {
+  fetchSections,
+  fetchContentBySection,
+  fetchContentById,
+  fetchCalendarEvents,
+  fetchSendEmail,
+  fetchBrochureUrl
+} from './fetchers';
+import { mapCalendarToEvent, mapContentToCourse } from './mappers';
 import { getProgramSlug } from './programs';
 import type { ProgramId } from './programs';
 import type { CalendarEvent, Course, EmailPayload, EmailResult } from './types';
@@ -50,8 +57,17 @@ export async function getCourseBySlug(slug: string): Promise<Course | null> {
  * Retorna una promesa que se resuelve con un array de objetos CalendarEvent o null si hay un error.
  * @returns {Promise<CalendarEvent[] | null>} - Una promesa que se resuelve con un array de objetos CalendarEvent o null si hay un error.
  */
-export async function getCalendarEvents(): Promise<CalendarEvent[]> {
-  return fetchCalendarEvents();
+export async function getCalendarEvents(): Promise<CalendarEvent[] | null> {
+  const events = await fetchCalendarEvents();
+  return events ? events.map(mapCalendarToEvent) : null;
+}
+
+/**
+ * Obtiene la URL vigente del brochure de un curso consultando la API.
+ * Retorna null si el curso no tiene brochure o hay un error.
+ */
+export async function getBrochureUrl(courseId: string): Promise<string | null> {
+  return fetchBrochureUrl(courseId);
 }
 
 /**
