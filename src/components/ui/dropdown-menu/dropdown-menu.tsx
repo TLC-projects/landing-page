@@ -89,7 +89,7 @@ export const DropdownMenu = () => {
               className="block px-4 py-2 text-sm hover:bg-accent-100/20 hover:text-accent-600 transition-colors focus:outline-none focus:bg-accent-100/20 focus:text-primary-600"
               role="menuitem"
               onClick={() => setIsOpen(false)}>
-              Inglés en el Mundo
+              Inglés 360
             </a>
             {!isProgramHidden('FRANCES') && (
               <a

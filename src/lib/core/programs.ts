@@ -11,7 +11,7 @@ export type ProgramId = keyof typeof programsMap;
 
 /** Etiquetas legibles para mostrar en la UI por cada programa */
 export const PROGRAM_LABELS: Record<ProgramId, string> = {
-  INGLES_MUNDO: 'Inglés en el Mundo',
+  INGLES_MUNDO: 'Inglés 360',
   FRANCES: 'Francés',
   CAPACITACION_DOCENTE: 'Capacitación docente',
   FUNDAMENTOS: 'Enseñanza del Inglés en Colombia'
@@ -26,7 +26,9 @@ export const sectionNameToProgramId: Record<string, ProgramId> = {
   fundamentos: 'FUNDAMENTOS',
   'capacitación docente': 'CAPACITACION_DOCENTE',
   frances: 'FRANCES',
-  'inglés en el mundo': 'INGLES_MUNDO'
+  'inglés en el mundo': 'INGLES_MUNDO',
+  'inglés 360': 'INGLES_MUNDO',
+  'ingles 360': 'INGLES_MUNDO'
 };
 
 /**
